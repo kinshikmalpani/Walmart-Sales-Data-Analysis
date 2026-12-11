@@ -1,4 +1,66 @@
-# Walmart-Sales-Analysis-SQL
+# Walmart Sales Analysis — SQL & Streamlit
+
+## Interactive sales dashboard
+
+A Streamlit dashboard complements the SQL analysis with:
+
+- Six KPIs: sales including tax, distinct invoices, units, average invoice, reported gross income, and average rating.
+- Date range and branch, city, product line, customer type, gender, and payment filters.
+- Interactive daily, weekly, and monthly sales charts, weekday totals, and an hourly heatmap.
+- Segment rankings and monthly segment trends with selectable metrics.
+- Filtered transaction tables and CSV exports, plus data-quality counts and metric definitions.
+
+### Run locally
+
+Use Python 3.11–3.13 (tested with Python 3.13). From the repository directory:
+
+```bash
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# macOS/Linux instead: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
+
+The dashboard reads the bundled CSV relative to its source file; no database or credentials are required.
+Dependency versions are pinned to the tested environment.
+
+### Data handling
+
+The bundled CSV has **10,000 rows but only 1,000 distinct records**: 9,000 exact duplicates
+are removed in memory. The source CSV is unchanged. The cleaned total sales are **322,966.749**
+in dataset monetary units. Raw SQL totals over all rows will therefore differ from dashboard totals.
+The dashboard displays the actual source, rejected, duplicate, and retained row counts.
+
+Dates use **DD-MM-YYYY**, and times use **HH:MM:SS**. Invalid required values are excluded
+and counted. Non-identical records sharing an invoice ID remain; invoice counts use distinct IDs.
+There is no customer identifier, so invoice counts are not customer counts.
+No currency is asserted, and reported gross income is displayed as supplied rather than treated as independently verified profit.
+
+Calendar charts include zero-recorded-sales dates within the selected range. Weekly bins end
+Sunday and monthly bins start on the first; date filters can produce partial boundary periods.
+Weekday/hour views are totals, not exposure-adjusted averages. Segment ratings are row-weighted means.
+This historical dataset is not a live Walmart feed; the original dataset attribution below has not been independently verified.
+
+### Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Tests cover date interpretation, duplicate removal, invalid input, KPI arithmetic, calendar gaps,
+filtering, incomplete date selection, and dashboard interactions using Streamlit AppTest.
+
+### Deploy
+
+In Streamlit Community Cloud, select this repository and the branch containing the dashboard,
+then set **Main file path** to `streamlit_app.py` and use Python 3.13.
+Keep `WalmartSalesData.csv`, `sales_data.py`, and `requirements.txt` in the repository root.
+Deployment is optional; no hosted app is provisioned by this change.
+
+---
+
 
 ### 📘 About 
 This project aims to explore the Walmart Sales data to understand top performing branches and products, sales trend of of different products, customer behaviour. The aims is to study how sales strategies can be improved and optimized. The dataset was obtained from the Kaggle.
