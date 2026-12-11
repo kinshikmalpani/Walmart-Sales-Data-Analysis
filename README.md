@@ -1,5 +1,9 @@
 # Walmart Sales Analysis — SQL & Streamlit
 
+**[Open the live dashboard →](https://walmartsales-dataanalysis.streamlit.app/)**
+
+Explore sales KPIs, temporal patterns, and segment trends directly in your browser.
+
 ## Interactive sales dashboard
 
 A Streamlit dashboard complements the SQL analysis with:
@@ -57,7 +61,7 @@ filtering, incomplete date selection, and dashboard interactions using Streamlit
 In Streamlit Community Cloud, select this repository and the branch containing the dashboard,
 then set **Main file path** to `streamlit_app.py` and use Python 3.13.
 Keep `WalmartSalesData.csv`, `sales_data.py`, and `requirements.txt` in the repository root.
-Deployment is optional; no hosted app is provisioned by this change.
+The live app is hosted on Streamlit Community Cloud: [Walmart Sales Explorer](https://walmartsales-dataanalysis.streamlit.app/).
 
 ---
 
